@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لعبة القيادة التحويلية</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:20px;background:#f4f6f9}
+.card{background:white;padding:20px;border-radius:12px;margin:15px 0}
+button{display:block;width:100%;margin:8px 0;padding:12px;font-size:16px}
+#result{font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🎯 تحدي القيادة التحويلية</h1>
+<p>أجب عن الأسئلة الثلاثة. أول شخص يجيب جميع الأسئلة بشكل صحيح هو الفائز.</p>
+
+<div id="quiz"></div>
+<button onclick="submitQuiz()">إنهاء التحدي</button>
+<p id="result"></p>
+
+<script>
+const questions=[
+{
+q:"دراسة حالة 1: قام المدير بعرض رؤية واضحة ومُلهمة للمستقبل، مما رفع حماس الموظفين ودفعهم للعمل نحو هدف مشترك.",
+a:["التأثير المثالي","التحفيز الإلهامي","الاستثارة الفكرية","الاعتبار الفردي"],
+c:1
+},
+{
+q:"دراسة حالة 2: شجع القائد الموظفين على اقتراح حلول جديدة وغير تقليدية للمشكلات بدلاً من الاعتماد على الطرق المعتادة.",
+a:["التأثير المثالي","التحفيز الإلهامي","الاستثارة الفكرية","الاعتبار الفردي"],
+c:2
+},
+{
+q:"دراسة حالة 3: خصص القائد وقتاً للاستماع إلى احتياجات كل موظف وتقديم التوجيه المناسب لتطويره.",
+a:["التأثير المثالي","التحفيز الإلهامي","الاستثارة الفكرية","الاعتبار الفردي"],
+c:3
+}
+];
+
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="card"><h3>${q.q}</h3>`;
+q.a.forEach((x,j)=>{
+html+=`<label><input type="radio" name="q${i}" value="${j}"> ${x}</label><br>`;
+});
+html+="</div>";
+});
+document.getElementById("quiz").innerHTML=html;
+
+function submitQuiz(){
+let score=0;
+questions.forEach((q,i)=>{
+let ans=document.querySelector(`input[name=q${i}]:checked`);
+if(ans && Number(ans.value)===q.c) score++;
+});
+document.getElementById("result").innerHTML=
+`النتيجة: ${score}/3 ${score===3 ? "🏆 ممتاز! جميع الإجابات صحيحة." : ""}`;
+}
+</script>
+</body>
+</html>
